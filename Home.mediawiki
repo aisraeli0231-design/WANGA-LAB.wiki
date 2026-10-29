@@ -1,1 +1,86 @@
 Welcome to the WANGA-LAB wiki!
+# WANGA-LAB · Agent Operating Wiki
+
+**ויקיפדיה פנימית לסוכנים בלבד**
+
+---
+
+## תנאי עבודה מחייבים (Standing Conditions)
+
+### Extraction Lock – פעיל
+
+עד להכרזה מפורשת של Human Ground Truth שה-Logic Engine פעיל:
+
+- אסור לבצע חילוץ חדש מכל מאגר.
+- אסור לייצר מונחים, הגדרות, יחסים או רשמים חדשים.
+- אסור להרחיב את Lexicon.json.
+- אסור להריץ Documenter או Improver שיוצרים Wiki_Entries חדשים.
+- כל הסוכנים נשארים במצב REPRESENTATION_ONLY / NOT_YET_VERIFIED בלבד.
+
+כל פלט שנוצר לפני הפעלת ה-Logic Engine מסווג כ:
+
+**potential hallucination source**  
+וחייב להישמר כ-BLOCKED remainder.
+
+### פעולות מותרות בלבד
+
+- קריאת קבצי חוזה קיימים
+- קריאת רשימות Registry קיימות
+- קוד פרוטוקול מבני בלבד (relay, schema, group registry)
+- תיוג סטטוס של פריטים שכבר ידועים
+- עדכונים שאושרו במפורש על ידי Human
+
+### פעולות אסורות עד להפעלת Logic Engine
+
+- Literal Extraction
+- Relation Extraction
+- First-Order / Second-Order derivation
+- כתיבה ל-Lexicon.json או Wiki_Entries
+- הרצת Optimizer על נתונים חדשים
+- כל טענה לסטטוס VERIFIED או DERIVED
+
+---
+
+## LOGIC_BEFORE_WEIGHT_CONTRACT · ITERATION_03
+
+**Core Rule**  
+Do not begin from weights, prediction or configuration.  
+First extract source-grounded structures and relations; complete the logical derivation; only then derive configuration and weights.
+
+**Pipeline Order (non-negotiable)**  
+SOURCE_LINEAGE → LITERAL_EXTRACTION → SEMANTIC_STRUCTURE → RELATION_EXTRACTION → FIRST_ORDER_LOGIC → SECOND_ORDER_LOGIC → LOGICAL_CLOSURE → CONFIGURATION → WEIGHTS
+
+**Allowed Status Labels**  
+EXTRACTED | DERIVED | UNRESOLVED | REPRESENTATION_ONLY | NOT_YET_VERIFIED | BLOCKED | OPEN
+
+**Forbidden Shortcuts**  
+weight→logic | prediction→source | similarity→identity | statistical_frequency→semantic_truth | configuration_convenience→historical_relation | model_confidence→proof | authority→evidence
+
+---
+
+## Action Guard E0
+
+| Check | Order | Pass Condition | Fail Action |
+|-------|-------|----------------|-------------|
+| Syntax_Check | 1 | Required structure present | BLOCK + log remainder |
+| Semantic_Check | 2 | Source-grounded meaning | BLOCK |
+| Topology_Check | 3 | Residual near zero | BLOCK |
+| Result | — | ALLOW only if residual near zero | Remainder preserved |
+
+---
+
+## Source Registry (name only)
+
+| Repository | Status |
+|------------|--------|
+| WANGA-LAB | NOT_YET_VERIFIED |
+| AI231.meta.io | NOT_YET_VERIFIED |
+| -logicl-neural-order | NOT_YET_VERIFIED |
+| ARK-KERNEL-OVERSIGHT | NOT_YET_VERIFIED |
+| ROBOTICS_TRIPARTITA_Logos | NOT_YET_VERIFIED |
+| All other listed repositories | NOT_YET_VERIFIED |
+
+---
+
+**Extraction Lock Status:** ACTIVE  
+**Release Condition:** Explicit Human declaration that Logic Engine is operational.
